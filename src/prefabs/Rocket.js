@@ -5,19 +5,21 @@ class Rocket extends Phaser.GameObjects.Sprite {
         scene.add.existing(this)
         this.isFiring = false
         this.moveSpeed = 2
+        this.sfxshot = scene.sound.add('sfx-shot')
     }
 
     update() {
         if(!this.isFiring) {
-            if(keyLEFT.isdown && this.x >= borderUIsize + this.width) {
+            if(keyLEFT.isDown && this.x >= borderUIsize + this.width) {
                 this.x -= this.moveSpeed
-            } else if (keyRIGHT.isdown && this.x <= game.config.width - borderUIsize - this.width) {
+            } else if (keyRIGHT.isDown && this.x <= game.config.width - borderUIsize - this.width) {
                 this.x += this.moveSpeed
             }
         }
 
-        if(Phaser.Input.Keyboard.JustDown(keyFIRE)) {
+        if(Phaser.Input.Keyboard.JustDown(keyFIRE) && !this.isFiring) {
             this.isFiring = true
+            this.sfxshot.play()
         }
 
         if(this.isFiring && this.y >= borderUIsize * 3 + borderPadding) {
